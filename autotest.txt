@@ -1,0 +1,72 @@
+[ok] HEALPix nest e ring coincidono (nside 1)
+[ok] HEALPix nest e ring coincidono (nside 4)
+[ok] HEALPix nest e ring coincidono (nside 16)
+[ok] centro galattico in coordinate galattiche
+[ok] coordinate sessagesimali
+[19:52:33] Pulsar ATNF: 4 (magnetar: 1)
+[19:52:33] Sorgenti Fermi-LAT: 4
+[19:52:33] Pulsar gamma: 3 (2 unite alle pulsar ATNF)
+[19:52:33] Resti di supernova (Green): 2
+[19:52:33] Quasar con V < 16.5: 1
+
+[19:52:33] Onde gravitazionali: 2 eventi con la mappa del cielo (0 senza mappa pubblica)
+[19:52:33] Cielo di fondo: 1 stelle, 1 costellazioni, 1 livelli della Via Lattea
+[19:52:33] Terra: 1 contorni di continenti e isole
+[19:52:33] Pronto: dati.json (0.0 MB) in 0 s, 0 file scaricati
+[ok] pulsar ATNF lette (periodo da F0)
+[ok] pulsar con sole coordinate eclittiche
+[ok] pulsar gamma riconosciute da 4FGL
+[ok] magnetar riconosciuta (tipo AXP)
+[ok] distanza dalla parallasse
+[ok] Fermi: senza identificazione + pulsar gamma non in ATNF
+[ok] resti di supernova e quasar
+[ok] mappa GW: punto più probabile giusto
+[ok] mappa GW: area al 90 % (1021 gradi²)
+[ok] GW170817 con la sua galassia
+[ok] stelle con i nomi
+[ok] linee delle costellazioni
+[ok] contorni della Terra (TopoJSON)
+[ok] pagina servita
+[ok] dati serviti
+[ok] api/info
+[ok] file fuori da web/ non serviti
+
+Aggiorno i cataloghi in sottofondo (la pagina resta utilizzabile)…
+
+[19:52:34] Pulsar ATNF: 4 (magnetar: 1)
+[19:52:34] Sorgenti Fermi-LAT: 4
+[19:52:34] Pulsar gamma: 3 (2 unite alle pulsar ATNF)
+[19:52:34] Resti di supernova (Green): 2
+[19:52:34] Quasar con V < 16.5: 1
+
+[19:52:34] Onde gravitazionali: 2 eventi con la mappa del cielo (0 senza mappa pubblica)
+[19:52:34] Cielo di fondo: 1 stelle, 1 costellazioni, 1 livelli della Via Lattea
+[19:52:34] Terra: 1 contorni di continenti e isole
+[19:52:34] Nessun file nuovo: i dati restano quelli di prima
+
+cataloghi già aggiornati.
+[ok] aggiornamento in sottofondo (cataloghi già aggiornati)
+[19:52:34] Pulsar ATNF: 4 (magnetar: 1)
+[19:52:34] Sorgenti Fermi-LAT: 4
+[19:52:34] Pulsar gamma: 3 (2 unite alle pulsar ATNF)
+[19:52:34] Resti di supernova (Green): 2
+[19:52:34] Quasar con V < 16.5: 1
+
+[19:52:34] Onde gravitazionali: 2 eventi con la mappa del cielo (0 senza mappa pubblica)
+[19:52:34] Cielo di fondo: 1 stelle, 1 costellazioni, 1 livelli della Via Lattea
+[19:52:34] Terra: 1 contorni di continenti e isole
+[19:52:34] Nessun file nuovo: i dati restano quelli di prima
+[ok] nessun file nuovo: dati.json non riscritto
+[19:52:34] Pulsar ATNF: 4 (magnetar: 1)
+[19:52:34] Sorgenti Fermi-LAT: 4
+[19:52:34] Pulsar gamma: 3 (2 unite alle pulsar ATNF)
+[19:52:34] !! snr: non disponibile (OSError: niente rete)
+[19:52:34] Quasar con V < 16.5: 1
+
+[19:52:35] Onde gravitazionali: 2 eventi con la mappa del cielo (0 senza mappa pubblica)
+[19:52:35] Cielo di fondo: 1 stelle, 1 costellazioni, 1 livelli della Via Lattea
+[19:52:35] Terra: 1 contorni di continenti e isole
+[19:52:35]    snr: tengo i dati di prima
+[19:52:35] Pronto: dati.json (0.0 MB) in 0 s, 0 file scaricati
+[ok] strato non scaricato: tenuti i dati di prima
+AUTOTEST SUPERATO

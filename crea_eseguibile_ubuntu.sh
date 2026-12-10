@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # =============================================================================
-# Crea l'app "Cielo di Einstein@Home" per Ubuntu, con la sua icona nel menu delle
-# applicazioni e sulla Scrivania.                     © 2026 Edoardo Battistel
+# Crea il programma "Cielo di Einstein@Home" per Ubuntu nella cartella CieloEinstein
+# (accanto a questo script), con l'icona sulla Scrivania e nel menu.  © 2026 Edoardo Battistel
 #
-# Uso:  cd ~/Claude/Astropy/programma_cielo_einstein/versione_1.0
+# Uso:  cd ~/Claude/Astropy/programma_cielo_einstein/versione_1.1
 #       bash crea_eseguibile_ubuntu.sh
 # =============================================================================
 set -e
@@ -54,25 +54,35 @@ if ! ./dist/CieloEinstein --autotest > autotest.txt 2>&1; then
 fi
 grep -E "^\[(ok|ERRORE)\]|AUTOTEST" autotest.txt
 
-echo "=== 5/5  Installazione, icona nel menu e sulla Scrivania ==="
-DEST="$HOME/.local/bin"
-ICONE="$HOME/.local/share/icons/hicolor/512x512/apps"
-mkdir -p "$DEST" "$HOME/.local/share/applications" "$ICONE"
-cp web/cielo_einstein.png "$ICONE/cielo-einstein.png"
-gtk-update-icon-cache -q "$HOME/.local/share/icons/hicolor" 2>/dev/null || true
-cp dist/CieloEinstein "$DEST/CieloEinstein"
-chmod +x "$DEST/CieloEinstein"
+echo "=== 5/5  Cartella del programma e icona sulla Scrivania ==="
+# Il programma è tutto nella cartella CieloEinstein (accanto a questo script):
+#   CieloEinstein/CieloEinstein          il programma (non serve Python)
+#   CieloEinstein/cielo_einstein.png     l'icona
+#   CieloEinstein/LEGGIMI.txt
+# L'icona sulla Scrivania (e nel menu delle applicazioni) avvia il programma da lì.
+# I cataloghi restano in ~/Scrivania/Astronomia/Cielo_Einstein (come prima).
+PROG="$(pwd)/CieloEinstein"
+mkdir -p "$PROG"
+cp dist/CieloEinstein "$PROG/CieloEinstein"
+chmod +x "$PROG/CieloEinstein"
+cp web/cielo_einstein.png "$PROG/cielo_einstein.png"
+cp LEGGIMI.txt "$PROG/LEGGIMI.txt"
+
+# eventuale installazione vecchia in ~/.local/bin (non più usata)
+rm -f "$HOME/.local/bin/CieloEinstein"
 
 # Terminal=false: si apre solo la finestra della sfera celeste. I messaggi vanno in
 # Cielo_Einstein/cielo_einstein.log; il programma si chiude da solo qualche minuto
 # dopo che si è chiusa la finestra. Tasto destro sull'icona: «Salvaschermo».
-cat > "$HOME/.local/share/applications/cielo-einstein.desktop" <<EOD
+DESKTOP_FILE="$PROG/cielo-einstein.desktop"
+cat > "$DESKTOP_FILE" <<EOD
 [Desktop Entry]
 Type=Application
 Name=Cielo di Einstein@Home
 Comment=Sfera celeste 3D con pulsar, onde gravitazionali e osservatori - © 2026 Edoardo Battistel
-Exec=$DEST/CieloEinstein
-Icon=$ICONE/cielo-einstein.png
+Exec="$PROG/CieloEinstein"
+Path=$PROG
+Icon=$PROG/cielo_einstein.png
 Terminal=false
 StartupNotify=true
 Categories=Science;Astronomy;Education;
@@ -81,30 +91,30 @@ Actions=salvaschermo;aggiorna;
 
 [Desktop Action salvaschermo]
 Name=Salvaschermo
-Exec=$DEST/CieloEinstein --salvaschermo
+Exec="$PROG/CieloEinstein" --salvaschermo
 
 [Desktop Action aggiorna]
 Name=Riscarica tutti i cataloghi
-Exec=$DEST/CieloEinstein --prepara --riscarica
+Exec="$PROG/CieloEinstein" --prepara --riscarica
 EOD
-chmod +x "$HOME/.local/share/applications/cielo-einstein.desktop"
-update-desktop-database -q "$HOME/.local/share/applications" 2>/dev/null || true
+chmod +x "$DESKTOP_FILE"
 
 SCRIVANIA="$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME/Scrivania")"
-if [ -d "$SCRIVANIA" ]; then
-    cp "$HOME/.local/share/applications/cielo-einstein.desktop" "$SCRIVANIA/"
-    chmod +x "$SCRIVANIA/cielo-einstein.desktop"
-    gio set "$SCRIVANIA/cielo-einstein.desktop" metadata::trusted true 2>/dev/null || true
-fi
+mkdir -p "$SCRIVANIA"
+cp "$DESKTOP_FILE" "$SCRIVANIA/cielo-einstein.desktop"
+chmod +x "$SCRIVANIA/cielo-einstein.desktop"
+gio set "$SCRIVANIA/cielo-einstein.desktop" metadata::trusted true 2>/dev/null || true
+# anche nel menu delle applicazioni (stesso collegamento)
+mkdir -p "$HOME/.local/share/applications"
+cp "$DESKTOP_FILE" "$HOME/.local/share/applications/cielo-einstein.desktop"
+update-desktop-database -q "$HOME/.local/share/applications" 2>/dev/null || true
 
-rm -rf build CieloEinstein.spec .venv-build
+rm -rf build dist CieloEinstein.spec .venv-build
 
 echo
 echo "FATTO."
-echo "  App:          $DEST/CieloEinstein   (copia anche in $(pwd)/dist/)"
-echo "  Avvio:        cerca 'Cielo di Einstein@Home' nel menu delle applicazioni,"
-echo "                oppure doppio clic sull'icona sulla Scrivania"
-echo "                (la prima volta: tasto destro -> 'Consenti avvio')."
-echo "  Prima volta:  la finestra mostra lo scaricamento dei cataloghi (qualche minuto)."
-echo "  Poi:          a ogni avvio i cataloghi si aggiornano da soli in sottofondo."
+echo "  Programma:    $PROG/"
+echo "  Avvio:        doppio clic sull'icona «Cielo di Einstein@Home» sulla Scrivania"
+echo "                (la prima volta: tasto destro -> 'Consenti avvio'), oppure dal menu."
+echo "  Cataloghi:    a ogni avvio si aggiornano da soli in sottofondo."
 echo "  Salvaschermo: tasto destro sull'icona nel menu/dock -> 'Salvaschermo', oppure tasto S."

@@ -23,9 +23,6 @@ Avvio:  python3 cielo_einstein.py                   apre la pagina (finestra a s
         python3 cielo_einstein.py --senza-aggiornare
         python3 cielo_einstein.py --resta-aperto    non si chiude quando si chiude la finestra
         python3 cielo_einstein.py --cartella <dir>  dove tenere dati e cataloghi
-        python3 cielo_einstein.py --nas             versione per il NAS (Docker): pagina per tutta la rete,
-                                                    cataloghi aggiornati da soli (variabili CIELO_DATI,
-                                                    AGGIORNA_ORE, CIELO_HOST)
         python3 cielo_einstein.py --autotest        prova senza rete
 """
 
@@ -45,7 +42,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dati_cielo as DC  # noqa: E402
 
 NOME = "Cielo di Einstein@Home"
-VERSIONE = "1.0"
+VERSIONE = "1.1"
 COPYRIGHT = "© 2026 Edoardo Battistel"
 FILE_CONFIG = Path.home() / ".cielo_einstein.json"
 CARTELLA_PROGRAMMA = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
@@ -312,45 +309,8 @@ def scrivi_registro(dati):
     print(f"\n===== {time.strftime('%Y-%m-%d %H:%M:%S')} =====")
 
 
-def main_nas(arg):
-    """Versione per il NAS (Docker): pagina sempre accesa per tutta la rete di casa,
-    cataloghi aggiornati da soli ogni AGGIORNA_ORE ore. Niente browser, niente chiusura automatica."""
-    dati = Path(os.environ.get("CIELO_DATI") or (arg[arg.index("--cartella") + 1] if "--cartella" in arg else "/dati"))
-    ore = float(os.environ.get("AGGIORNA_ORE", "12"))
-    host = os.environ.get("CIELO_HOST", "0.0.0.0")
-    print(f"{NOME} {VERSIONE} (NAS)  —  {COPYRIGHT}\nDati e cataloghi: {dati}\nAggiornamento ogni {ore:g} ore", flush=True)
-    dati.mkdir(parents=True, exist_ok=True)
-    esistenti = carica_json(dati / "dati.json", {})
-    Stato.creato = esistenti.get("creato", "")
-    if esistenti.get("versione", 0) < DC.VERSIONE_DATI and (dati / "dati.json").exists():
-        (dati / "dati.json").unlink()
-    while True:                              # Three.js: serve Internet la prima volta
-        try:
-            prepara_three(dati / "lib")
-            break
-        except Exception as e:  # noqa: BLE001
-            print(f"Three.js non scaricato ({type(e).__name__}): riprovo fra 5 minuti", flush=True)
-            time.sleep(300)
-    srv, porta = avvia_server(dati, host, porte=1)
-    print(f"Pagina 3D: http://<indirizzo del NAS>:{porta}/", flush=True)
-
-    def ciclo():
-        primo = not (dati / "dati.json").exists()
-        while True:
-            aggiorna_in_sottofondo(dati, ritardo=0, completo=primo).join()
-            primo = not (dati / "dati.json").exists()
-            time.sleep(600 if primo else ore * 3600)   # se la prima volta è andata male, riprova presto
-    threading.Thread(target=ciclo, daemon=True).start()
-    try:
-        srv.serve_forever()
-    except KeyboardInterrupt:
-        print("\nChiuso.")
-
-
 def main():
     arg = sys.argv[1:]
-    if "--nas" in arg or os.environ.get("CIELO_NAS"):
-        return main_nas(arg)
     cfg = carica_json(FILE_CONFIG, {})
     if "--cartella" in arg:
         cfg["cartella"] = arg[arg.index("--cartella") + 1]

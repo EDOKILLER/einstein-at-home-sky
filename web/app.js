@@ -1,4 +1,4 @@
-// CIELO DI EINSTEIN@HOME 1.0 - pagina 3D
+// CIELO DI EINSTEIN@HOME 1.1 - pagina 3D
 // © 2026 Edoardo Battistel
 // Sfera celeste di raggio R (coordinate equatoriali J2000): direzione (ra, dec) ->
 //   x = -cos(dec) cos(ra), y = sin(dec), z = cos(dec) sin(ra)

@@ -1,4 +1,4 @@
-CIELO DI EINSTEIN@HOME 1.0
+CIELO DI EINSTEIN@HOME 1.1
 ==========================
 © 2026 Edoardo Battistel
 
@@ -31,23 +31,21 @@ COME SI USA
     muovendo il mouse o con un tasto). F = schermo intero. Spazio = ferma/riparti.
   - Nel pannello si può far partire il salvaschermo da solo dopo qualche minuto,
     e scegliere la grandezza dei pallini (avvicinandosi diventano anche più grandi).
-  - Sul telefono: ☰ apre il menu, la scheda sale dal basso, due dita per lo zoom.
-
-SUL NAS (per tutta la rete di casa e per l'iPhone)
-  Vedi nas/LEGGIMI_NAS.txt e nas/docker-compose.yml: il programma gira in Docker sul
-  NAS, sempre acceso, all'indirizzo http://192.168.1.135:8790, e aggiorna i cataloghi
-  da solo ogni 12 ore. Sull'iPhone: Safari → Condividi → «Aggiungi alla schermata Home».
 
 AVVIO
-  App con icona (Ubuntu):    bash crea_eseguibile_ubuntu.sh   (una volta sola)
-    poi «Cielo di Einstein@Home» nel menu o sulla Scrivania.
-    Tasto destro sull'icona: «Salvaschermo» e «Riscarica tutti i cataloghi».
-  Windows:                   doppio clic su crea_eseguibile_windows.bat
+  Una volta sola, per creare il programma:
+      cd ~/Claude/Astropy/programma_cielo_einstein/versione_1.1
+      bash crea_eseguibile_ubuntu.sh
+  Nasce la cartella CieloEinstein (qui accanto) con dentro il programma pronto
+  (non serve Python), l'icona e questo LEGGIMI; sulla Scrivania compare l'icona
+  «Cielo di Einstein@Home» (la prima volta: tasto destro → «Consenti avvio»).
+  Tasto destro sull'icona nel menu: «Salvaschermo» e «Riscarica tutti i cataloghi».
   Senza compilare:           python3 cielo_einstein.py
 
   Se c'è Chrome/Chromium la pagina si apre in una finestra a sé (come un'app),
   altrimenti nel browser predefinito. Chiusa la finestra, il programma si chiude
   da solo dopo un paio di minuti.
+  Funziona solo su questo computer (non è raggiungibile da altri dispositivi).
 
 CATALOGHI E AGGIORNAMENTO
   La prima volta la finestra mostra lo scaricamento (qualche minuto: le mappe
@@ -67,7 +65,6 @@ OPZIONI
   --senza-aggiornare     non aggiorna i cataloghi all'avvio
   --resta-aperto         non si chiude quando si chiude la finestra
   --senza-browser        non apre la pagina
-  --nas                  versione per il NAS (vedi nas/LEGGIMI_NAS.txt)
   --autotest             prova senza rete
 
 FONTI
@@ -82,4 +79,5 @@ FILE
   dati_cielo.py       scarica e prepara i cataloghi (FITS e HEALPix senza astropy)
   web/index.html, web/app.js   pagina 3D
   crea_icona.py       disegna l'icona (web/cielo_einstein.png, .ico, icona.png)
-  crea_eseguibile_ubuntu.sh, crea_eseguibile_windows.bat
+  crea_eseguibile_ubuntu.sh   crea la cartella CieloEinstein e l'icona sulla Scrivania
+  crea_eseguibile_windows.bat (Windows: eseguibile in dist e collegamento sul Desktop)
